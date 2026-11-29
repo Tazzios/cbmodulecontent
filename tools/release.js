@@ -2,7 +2,7 @@
 'use strict';
 
 /*
- * Release helper for the "CB module & content" package (library, module, plugin).
+ * Release helper for the "CB Lists & Profiles" package (library, module, plugin).
  *
  *   node tools/release.js prepare 5.0.0
  *       Sets the version and creation date in the four manifests and turns the
@@ -238,14 +238,14 @@ function build() {
 // Who gets the update: the package. The separate module and plugin (before
 // 5.0.0) have their own update files in their old repositories, see README.md.
 const UPDATE_TARGETS = [
-  { name: 'CB module &amp; content', element: 'pkg_cbmodulecontent', type: 'package', folder: null },
+  { name: 'CB Lists &amp; Profiles', element: 'pkg_cbmodulecontent', type: 'package', folder: null },
 ];
 
 function updateEntry(target, version, sha256) {
   return [
     '\t<update>',
     `\t\t<name>${target.name}</name>`,
-    '\t\t<description>Community Builder list module and cbprofile content plugin</description>',
+    '\t\t<description>Community Builder lists and profiles in modules and content</description>',
     `\t\t<element>${target.element}</element>`,
     `\t\t<type>${target.type}</type>`,
     ...(target.folder ? [`\t\t<folder>${target.folder}</folder>`] : []),

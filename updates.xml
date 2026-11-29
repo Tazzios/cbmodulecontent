@@ -2,8 +2,8 @@
 <updates>
 
 	<update>
-		<name>CB module &amp; content</name>
-		<description>Community Builder list module and cbprofile content plugin</description>
+		<name>CB Lists &amp; Profiles</name>
+		<description>Community Builder lists and profiles in modules and content</description>
 		<element>pkg_cbmodulecontent</element>
 		<type>package</type>
 		<client>site</client>
