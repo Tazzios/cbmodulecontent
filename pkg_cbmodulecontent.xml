@@ -25,6 +25,6 @@
 	</languages>
 	<changelogurl>https://raw.githubusercontent.com/Tazzios/cbmodulecontent/main/changelog.xml</changelogurl>
 	<updateservers>
-		<server type="extension" priority="1" name="CB List &amp; Profile Content">https://raw.githubusercontent.com/Tazzios/cbmodulecontent/main/updates.xml</server>
+		<server type="extension" priority="1" name="CB Lists &amp; Profiles">https://raw.githubusercontent.com/Tazzios/cbmodulecontent/main/updates.xml</server>
 	</updateservers>
 </extension>

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @package    CB List & Profile Content
+ * @package    CB Lists & Profiles
  * @copyright  2026 Tazzios
  * @license    GNU General Public License version 2 or later; see LICENSE
  */
