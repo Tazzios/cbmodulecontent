@@ -6,10 +6,10 @@
 	<authorUrl>https://github.com/Tazzios</authorUrl>
 	<packager>Tazzios</packager>
 	<packagerurl>https://github.com/Tazzios</packagerurl>
-	<creationDate>November 2026</creationDate>
+	<creationDate>December 2026</creationDate>
 	<copyright>(C) 2026 Tazzios</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>5.1.0</version>
+	<version>5.1.1</version>
 	<description>PKG_CBMODULECONTENT_XML_DESCRIPTION</description>
 	<blockChildUninstall>true</blockChildUninstall>
 	<scriptfile>script.php</scriptfile>
