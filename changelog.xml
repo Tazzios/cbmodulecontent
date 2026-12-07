@@ -3,6 +3,14 @@
 	<changelog>
 		<element>pkg_cbmodulecontent</element>
 		<type>package</type>
+		<version>5.1.1</version>
+		<change>
+			<item>the package is now called "CB Lists &amp; Profiles" and the module "Community Builder list", because the JED Checker does not allow reserved words like module in extension names. The element pkg_cbmodulecontent stays the same, so existing installs update as usual</item>
+		</change>
+	</changelog>
+	<changelog>
+		<element>pkg_cbmodulecontent</element>
+		<type>package</type>
 		<version>5.1.0</version>
 		<note>
 			<item>5.x summary: One package. pkg_cbmodulecontent contains the CB list module and the content plugin as they have a shared library and kind of the same function</item>
