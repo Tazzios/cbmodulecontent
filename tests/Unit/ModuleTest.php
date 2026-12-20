@@ -244,6 +244,37 @@ final class ModuleTest extends TestCase
         $this->assertStringContainsString('<b>&lt;i&gt;Utrecht&lt;/i&gt;</b>', $html);
     }
 
+    public static function separators(): array
+    {
+        return [
+            'default is space' => [null, 'a &lt;script&gt;x&lt;/script&gt; &#123;b&#125;'],
+            'space'            => ['space', 'a &lt;script&gt;x&lt;/script&gt; &#123;b&#125;'],
+            'comma'            => ['comma', 'a, &lt;script&gt;x&lt;/script&gt;, &#123;b&#125;'],
+            'br'               => ['br', 'a<br>&lt;script&gt;x&lt;/script&gt;<br>&#123;b&#125;'],
+            'ul'               => ['ul', '<ul><li>a</li><li>&lt;script&gt;x&lt;/script&gt;</li><li>&#123;b&#125;</li></ul>'],
+            'unknown is space' => ['semicolon', 'a &lt;script&gt;x&lt;/script&gt; &#123;b&#125;'],
+        ];
+    }
+
+    #[DataProvider('separators')]
+    public function testMultiSeparator(?string $separator, string $expected): void
+    {
+        $this->setUserData('cb_color', 'a|*|<script>x</script>|*|{b}');
+        $params = ['template' => '<b>[cb_color]</b>'] + ($separator === null ? [] : ['multi_separator' => $separator]);
+        $html   = Site::module($this->params($params));
+
+        $this->assertStringContainsString('<b>' . $expected . '</b>', $html);
+        $this->assertStringNotContainsString('<script', $html);
+    }
+
+    public function testMultiSeparatorListWithOneValueHasNoList(): void
+    {
+        $this->setUserData('cb_color', 'red');
+        $html = Site::module($this->params(['template' => '<b>[cb_color]</b>', 'multi_separator' => 'ul']));
+
+        $this->assertStringContainsString('<b>red</b>', $html);
+    }
+
     public function testTagsInUserDataAreNotReplaced(): void
     {
         $this->setUserData('cb_city', '[username] [secret]');

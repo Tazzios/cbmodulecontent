@@ -1,4 +1,5 @@
 v5.1.1 December 2026  
+New: module setting to choose the separator of multi fields: space (default), comma, new line or list  
 Changed: the package is now called "CB Lists & Profiles" and the module "Community Builder list", because the JED Checker does not allow reserved words like module in extension names. The element pkg_cbmodulecontent stays the same, so existing installs update as usual  
 
 v5.1.0 November 2026  

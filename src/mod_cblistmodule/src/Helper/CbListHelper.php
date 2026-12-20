@@ -125,7 +125,7 @@ class CbListHelper implements DatabaseAwareInterface
 
         foreach ($ids as $id) {
             if (isset($persons[$id])) {
-                $users[] = $renderer->render($template, $this->getTags($id, $persons[$id], $fields, $labels));
+                $users[] = $renderer->render($template, $this->getTags($id, $persons[$id], $fields, $labels, (string) $params->get('multi_separator', 'space')));
             }
         }
 
@@ -214,7 +214,7 @@ class CbListHelper implements DatabaseAwareInterface
      *
      * @return  array<string, array{value: string|\Closure, hasData: bool}>
      */
-    private function getTags(int $id, array $person, array $fields, array $labels): array
+    private function getTags(int $id, array $person, array $fields, array $labels, string $separator = 'space'): array
     {
         $tags = [
             'id'          => ['value' => (string) $id, 'hasData' => true],
@@ -231,6 +231,7 @@ class CbListHelper implements DatabaseAwareInterface
             $name    = $field['name'];
             $value   = (string) ($person[$name] ?? '');
             $hasData = !empty($value);
+            $isSafe  = false;
 
             if (isset($person[$name . 'approved'])) {
                 // An image, only shown when it is approved
@@ -244,10 +245,12 @@ class CbListHelper implements DatabaseAwareInterface
                 }
             } elseif ($hasData && \in_array($field['type'], self::LABELLED, true)) {
                 $fieldLabels = $labels[(int) $field['fieldid']] ?? [];
-                $value       = implode(' ', array_map(static fn ($part) => $fieldLabels[$part] ?? $part, explode('|*|', $value)));
+                // Each part is made safe on its own, so the separator keeps its HTML
+                $value  = UserData::joinParts(array_map(static fn ($part) => $fieldLabels[$part] ?? $part, explode('|*|', $value)), $separator);
+                $isSafe = true;
             }
 
-            $tags[strtolower($name)] = ['value' => UserData::safe($value, $field['type']), 'hasData' => $hasData];
+            $tags[strtolower($name)] = ['value' => $isSafe ? $value : UserData::safe($value, $field['type']), 'hasData' => $hasData];
         }
 
         return $tags;

@@ -149,6 +149,19 @@
 					</form>
 				</field>
 				<field
+					name="multi_separator"
+					type="list"
+					default="space"
+					label="MOD_CBLISTMODULE_MULTI_SEPARATOR_LABEL"
+					description="MOD_CBLISTMODULE_MULTI_SEPARATOR_DESC"
+					validate="options"
+				>
+					<option value="space">MOD_CBLISTMODULE_MULTI_SEPARATOR_SPACE</option>
+					<option value="comma">MOD_CBLISTMODULE_MULTI_SEPARATOR_COMMA</option>
+					<option value="br">MOD_CBLISTMODULE_MULTI_SEPARATOR_BR</option>
+					<option value="ul">MOD_CBLISTMODULE_MULTI_SEPARATOR_UL</option>
+				</field>
+				<field
 					name="text-below"
 					type="editor"
 					label="MOD_CBLISTMODULE_FIELD_TEXTBELOW"

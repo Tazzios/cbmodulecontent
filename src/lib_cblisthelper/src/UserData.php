@@ -54,6 +54,30 @@ final class UserData
     }
 
     /**
+     * Joins the values of a multi field. Each part is made safe on its own, the separator is fixed HTML.
+     *
+     * @param   string[]  $parts      The values (or labels) of the field.
+     * @param   string    $separator  space, comma, br or ul. Anything else is space.
+     *
+     * @return  string  Safe HTML, do not escape it again.
+     */
+    public static function joinParts(array $parts, string $separator = 'space'): string
+    {
+        $parts = array_map(static fn ($part) => self::safe((string) $part), array_values($parts));
+
+        switch ($separator) {
+            case 'comma':
+                return implode(', ', $parts);
+            case 'br':
+                return implode('<br>', $parts);
+            case 'ul':
+                return \count($parts) > 1 ? '<ul><li>' . implode('</li><li>', $parts) . '</li></ul>' : implode('', $parts);
+            default:
+                return implode(' ', $parts);
+        }
+    }
+
+    /**
      * The names of the CB editor fields.
      *
      * @return  string[]
